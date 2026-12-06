@@ -124,7 +124,7 @@
       var link = p.doi
         ? "https://doi.org/" + p.doi
         : (p.bibcode
-            ? "https://ui.adsabs.harvard.edu/abs/" + p.bibcode + "/abstract"
+            ? "https://scixplorer.org/abs/" + p.bibcode + "/abstract"
             : "#");
       var venue = authorNames(p.authors) + " · " + escapeHtml(p.venue);
       return '<li class="pub-item">' +

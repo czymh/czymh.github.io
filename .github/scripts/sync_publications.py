@@ -5,7 +5,7 @@ Fetches the ADS library's bibcodes, resolves structured metadata through the
 ADS search API, and writes `data/publications.json` (the site renders from it).
 
 Environment:
-    ADS_API_TOKEN   ADS API token (required, from ui.adsabs.harvard.edu/user/settings/token)
+    ADS_API_TOKEN   ADS API token (required, from scixplorer.org/user/settings/token)
     ADS_LIB_ID      Library id (optional; defaults to the CSST/emulator library)
 
 Usage:
@@ -42,7 +42,7 @@ def _request(method, url, payload=None, token=None):
         detail = err.read().decode("utf-8", "replace")[:500]
         hint = {
             401: "ADS_API_TOKEN is invalid or revoked — regenerate at "
-                 "https://ui.adsabs.harvard.edu/user/settings/token",
+                 "https://scixplorer.org/user/settings/token",
             403: "token cannot access the library — confirm the library belongs to "
                  "the same ADS account that owns the token",
             404: "library not found — check ADS_LIB_ID",
@@ -134,7 +134,7 @@ def main():
     token = os.environ.get("ADS_API_TOKEN", "").strip()
     if not token:
         print("ERROR: ADS_API_TOKEN is not set. Get one at "
-              "https://ui.adsabs.harvard.edu/user/settings/token", file=sys.stderr)
+              "https://scixplorer.org/user/settings/token", file=sys.stderr)
         sys.exit(1)
     lib_id = os.environ.get("ADS_LIB_ID", DEFAULT_LIB_ID).strip()
 
