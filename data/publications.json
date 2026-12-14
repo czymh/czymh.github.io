@@ -1,8 +1,26 @@
 {
   "source": "ads",
   "library": "HtElQUxPQDWHA8aZ5Pl3xg",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "publications": [
+    {
+      "bibcode": "2026arXiv261211253L",
+      "title": "Cosmological Constraints from Two-Point Clustering Statistics with Multiple Radial Binning Windows",
+      "year": "2026",
+      "authors": [
+        "Jiawei Li",
+        "Xin Sun",
+        "Xu Xiao",
+        "Longlong Feng",
+        "Tengpeng Xu",
+        "Xiao-Dong Li",
+        "Weishan Zhu",
+        "Zhao Chen",
+        "Yu Yu"
+      ],
+      "venue": "arXiv e-prints",
+      "doi": ""
+    },
     {
       "bibcode": "2026MNRAS.550g1211H",
       "title": "ELUCID-DESI I: a parallel MPI implementation of the initial condition solver for large-scale reconstruction simulations",
@@ -97,6 +115,17 @@
       "doi": "10.1007/s11433-025-2755-x"
     },
     {
+      "bibcode": "2025SCPMA..6809513C",
+      "title": "CSST cosmological emulator II: Generalized accurate halo mass function emulation",
+      "year": "2025",
+      "authors": [
+        "Zhao Chen",
+        "Yu Yu"
+      ],
+      "venue": "Science China Physics, Mechanics, and Astronomy",
+      "doi": "10.1007/s11433-025-2764-x"
+    },
+    {
       "bibcode": "2025SCPMA..6809511H",
       "title": "The Jiutian simulations for the CSST extra-galactic surveys",
       "year": "2025",
@@ -130,17 +159,6 @@
       ],
       "venue": "Science China Physics, Mechanics, and Astronomy",
       "doi": "10.1007/s11433-025-2712-1"
-    },
-    {
-      "bibcode": "2025SCPMA..6809513C",
-      "title": "CSST cosmological emulator II: Generalized accurate halo mass function emulation",
-      "year": "2025",
-      "authors": [
-        "Zhao Chen",
-        "Yu Yu"
-      ],
-      "venue": "Science China Physics, Mechanics, and Astronomy",
-      "doi": "10.1007/s11433-025-2764-x"
     },
     {
       "bibcode": "2025SCPMA..6889512C",
