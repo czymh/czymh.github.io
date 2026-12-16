@@ -83,7 +83,10 @@ async function build(browser) {
 }
 
 async function main() {
-  const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH,
+    args: ["--enable-unsafe-swiftshader"]
+  });
   try {
     await build(browser);
   } finally {
