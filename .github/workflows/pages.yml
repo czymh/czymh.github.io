@@ -1,0 +1,57 @@
+name: Publish website
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  # Commits made with GITHUB_TOKEN do not trigger push workflows.
+  workflow_run:
+    workflows: ["Sync publications from ADS"]
+    branches: [master]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install screenshot dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright-core@1.55.1
+          npx playwright-core install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Build site and interactive gallery
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory _site &
+          node .github/scripts/build_pages.js _site http://127.0.0.1:8000
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

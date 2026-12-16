@@ -429,6 +429,28 @@ em { font-style: italic; }
 }
 .project-links a { font-size: 0.9rem; font-weight: 500; }
 
+/* ---------- Interactive ---------- */
+.interactive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5);
+}
+.interactive-card {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.interactive-card img {
+  width: calc(100% + 2 * var(--s5));
+  max-width: none;
+  height: auto;
+  margin: calc(-1 * var(--s5)) calc(-1 * var(--s5)) var(--s2);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+.interactive-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.interactive-card span { font-size: 0.9rem; font-weight: 500; }
+
 /* ---------- Figures ---------- */
 .figure-grid {
   display: grid;
@@ -581,6 +603,7 @@ em { font-style: italic; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 720px) {
+  .interactive-grid { grid-template-columns: minmax(0, 1fr); }
   .nav-toggle { display: block; }
   .nav-toggle-bar,
   .nav-toggle-bar::before,
