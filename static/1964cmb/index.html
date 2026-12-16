@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="project-title" content="CMB Discovery Simulator" />
-  <meta name="project-description" content="Step into Bell Labs in 1964 and track down the mysterious signal that revealed the cosmic microwave background." />
   <title>重生之我在贝尔实验室拿诺奖 · 1964 CMB 发现模拟器</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
@@ -91,6 +89,36 @@
     input[type="range"] {
       accent-color: #C89B3C;
     }
+    @keyframes flash-success {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      45% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.25); background-color: #ecfdf5; }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .flash-success { animation: flash-success 0.55s ease-out; }
+    @keyframes shake-error {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-error { animation: shake-error 0.36s ease-in-out; }
+    @keyframes stamp-slam {
+      0% { transform: scale(2.1) rotate(-18deg); opacity: 0; }
+      55% { transform: scale(0.92) rotate(-5deg); opacity: 1; }
+      75% { transform: scale(1.04) rotate(-7deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+    .stamp-slam { animation: stamp-slam 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes dust-pop {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25); opacity: 0; }
+    }
+    .dust-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: dust-pop 0.48s ease-out forwards;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -119,14 +147,28 @@
           </p>
         </div>
       </div>
-      <div class="p-5 sm:p-6 bg-[#FAF7F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="text-sm text-stone-700 space-y-1.5">
-          <p id="title-role"><strong class="text-stone-900">你的身份：</strong>1964 年 5 月，你重生在克劳福德山实验室，接手了这台 20 英尺号角天线。</p>
-          <p id="title-challenge"><strong class="text-stone-900">全新挑战：</strong>普林斯顿的动向藏在<strong>信息迷雾</strong>中；你必须对抗仪器漂移、恶劣天气、突发故障与归巢鸽，并把握住关键的学术人脉！</p>
+      <div class="p-5 sm:p-6 bg-[#FAF7F0] space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-stone-700">
+          <div class="p-3.5 rounded-xl bg-stone-100 border border-stone-200 space-y-1.5">
+            <div id="title-bg-heading" class="font-bold text-stone-900 text-xs uppercase tracking-wider">📜 1964 历史背景</div>
+            <p id="title-role" class="leading-relaxed">1964 年 5 月，新泽西贝尔实验室把原本用于 Echo/Telstar 卫星通信的 <strong>20 英尺号角天线</strong>交给了射电天文学家。你原本只想在 4080 MHz 做系统定标并观测银河系晕，却意外撞上了一股全天挥之不去的诡异底噪。</p>
+            <p id="title-challenge" class="leading-relaxed">彼时宇宙学正陷入<strong>“稳恒态 vs 热大爆炸”</strong>的世纪之争，而 60 公里外的普林斯顿团队也正在暗中搜寻大爆炸余晖——你能否用严谨的排错抢先揭开真相？</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-1.5">
+            <div id="title-howto-heading" class="font-bold text-amber-950 text-xs uppercase tracking-wider">🧭 新玩家 3 步上手</div>
+            <ol id="title-howto-list" class="list-decimal list-inside space-y-1 text-stone-700 leading-relaxed">
+              <li><strong>跟着操作指引条走：</strong>每一幕面板顶部都有实时勾选的任务步骤，照做即可推进。</li>
+              <li><strong>盯紧示波器与预算表：</strong>通过定标、仰角扫描、全天排查和清鸽粪，逐项剥离 6.7 K 中的已知噪声。</li>
+              <li><strong>凭科研直觉做抉择：</strong>面对突发故障、天气变化与学术交流邀请，你的选择会导向 6 种不同结局。</li>
+            </ol>
+          </div>
         </div>
-        <button id="btn-start-game" class="btn-brass shrink-0 w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-base cursor-pointer">
-          开始重生（1964.05）→
-        </button>
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+          <span id="title-tip-footer" class="text-xs text-stone-500">💡 游玩中随时可点击顶部【📖 指南】查看背景说明与界面图解。</span>
+          <button id="btn-start-game" class="btn-brass shrink-0 w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-base cursor-pointer">
+            开始重生（1964.05）→
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -163,6 +205,9 @@
         </div>
 
         <!-- Quick Tools -->
+        <button id="btn-open-guide" class="btn-tactile px-2.5 py-1 rounded-lg bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-500/50 text-emerald-100 font-medium cursor-pointer">
+          📖 指南
+        </button>
         <button id="btn-coffee" class="btn-tactile px-2.5 py-1 rounded-lg bg-amber-900/70 hover:bg-amber-800/80 border border-amber-600/50 text-amber-100 font-medium cursor-pointer">
           ☕ 喝咖啡
         </button>
@@ -270,7 +315,7 @@
 
       <!-- ACT-SPECIFIC INTERACTIVE WORKBENCH -->
       <div class="vintage-card rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2 border-b border-stone-200 pb-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2.5">
           <div>
             <span id="workbench-act-badge" class="text-[11px] font-mono-tech font-bold uppercase px-2 py-0.5 rounded bg-stone-800 text-amber-300">ACT 01</span>
             <h2 id="workbench-title" class="text-lg font-bold text-stone-900 mt-1">液氦冷负载与绝对温度定标</h2>
@@ -278,11 +323,18 @@
           <span id="workbench-goal" class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold">目标：液氦见底前稳住增益并定标</span>
         </div>
 
+        <!-- LIVE STEP-BY-STEP PLAY NAVIGATION & SCENE CONTEXT -->
+        <div id="act-guide-box" class="rounded-xl bg-indigo-50/70 border border-indigo-200/90 px-3.5 py-2.5 space-y-1.5 text-xs">
+          <div id="act-scene-context" class="text-indigo-950/90 leading-relaxed"></div>
+          <div id="act-checklist" class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 font-medium"></div>
+        </div>
+
         <!-- ACT 1 PANEL -->
         <div id="panel-act-1" class="space-y-4">
           <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-1 min-w-[200px]">
               <span id="lbl-helium-tank" class="text-xs font-bold text-sky-950 whitespace-nowrap">🧊 液氦杜瓦瓶余量</span>
+              <span id="act1-helium-status" class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 whitespace-nowrap">❄️ 待机保冷</span>
               <div class="flex-1 h-2.5 bg-sky-200 rounded-full overflow-hidden">
                 <div id="act1-helium-bar" class="h-full bg-sky-600 transition-all duration-300" style="width: 100%"></div>
               </div>
@@ -304,23 +356,39 @@
                   📡 号角天线<br/><span class="font-mono-tech font-normal text-[11px]">天顶 90°</span>
                 </button>
               </div>
-              <p id="lbl-act1-sw-hint" class="text-[11px] text-stone-600">注意：行波脉泽存在轻微 1/f 温漂，切到液氦稳住增益在 1.00x (±0.03) 附近立刻锁定！</p>
+              <p id="lbl-act1-sw-hint" class="text-[11px] text-stone-600">提示：仅切换至【❄️ 液氦冷负载】时杜瓦瓶才开始消耗液氦；接入后在右侧窄绿区精准停针锁定增益！</p>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-stone-100 border border-stone-200 space-y-2.5">
+            <div id="act1-gain-card" class="p-3.5 rounded-xl bg-stone-100 border border-stone-200 space-y-2.5">
               <div class="flex items-center justify-between text-xs font-bold text-stone-700">
-                <span id="lbl-act1-gain">2. 行波脉泽增益微调（温漂中）</span>
+                <span id="lbl-act1-gain">2. 行波脉泽增益锁相（窄区停针）</span>
                 <span id="act1-gain-val" class="font-mono-tech text-amber-800">0.84x</span>
               </div>
-              <input id="act1-gain-slider" type="range" min="0.80" max="1.20" step="0.01" value="0.84" class="w-full cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-stone-500 font-mono-tech">
-                <span>0.80x</span>
-                <span id="lbl-act1-target" class="text-emerald-700 font-bold">目标: 1.00x (±0.03)</span>
-                <span>1.20x</span>
+              <!-- Timing Bar Track -->
+              <div class="space-y-1">
+                <div id="act1-timing-track" class="relative h-7 rounded-lg bg-[#141816] border-2 border-stone-600 overflow-hidden select-none">
+                  <!-- Narrow emerald sweet spot: 0.97x - 1.03x = 42.5% to 57.5% -->
+                  <div class="absolute inset-y-0 bg-emerald-500/35 border-x-2 border-emerald-400" style="left: 42.5%; width: 15%;"></div>
+                  <!-- Exact 1.00x center line -->
+                  <div class="absolute inset-y-0 w-0.5 bg-emerald-300/80" style="left: 50%;"></div>
+                  <!-- Moving needle -->
+                  <div id="act1-timing-needle" class="absolute inset-y-0 w-1.5 -ml-[3px] rounded-sm bg-amber-300 shadow-[0_0_8px_#fbbf24]" style="left: 10%;"></div>
+                </div>
+                <div class="flex justify-between text-[11px] text-stone-500 font-mono-tech">
+                  <span>0.80x</span>
+                  <span id="lbl-act1-target" class="text-emerald-700 font-bold">窄区目标: 0.97x – 1.03x</span>
+                  <span>1.20x</span>
+                </div>
               </div>
-              <button id="btn-act1-calibrate" class="btn-brass w-full py-2 rounded-lg text-xs font-bold cursor-pointer">
-                锁定定标并记录 4080 MHz 基线
-              </button>
+              <div id="act1-timing-feedback" class="text-[11px] font-medium text-stone-600 min-h-[16px]"></div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btn-act1-stop-gain" class="btn-tactile py-2 px-2 rounded-lg bg-[#1B201D] hover:bg-stone-800 text-amber-300 text-xs font-bold cursor-pointer">
+                  🎯 停针锁定 (Space)
+                </button>
+                <button id="btn-act1-calibrate" disabled class="btn-brass py-2 px-2 rounded-lg text-xs font-bold cursor-pointer">
+                  完成定标 →
+                </button>
+              </div>
             </div>
           </div>
 
@@ -390,9 +458,20 @@
 
         <!-- ACT 3 PANEL -->
         <div id="panel-act-3" class="hidden space-y-3.5">
-          <p id="lbl-act3-intro" class="text-xs text-stone-600">
-            大气已扣除（2.3 K），天线与后瓣损耗已算清（0.9 K），仍凭空多出 <strong>3.5 K</strong>！逐项排查地面、天体与时间干扰（小心假阳性卫星干扰！）：
-          </p>
+          <div class="p-3 rounded-xl bg-[#101813] border border-emerald-800/70 flex flex-col sm:flex-row items-center gap-3.5">
+            <div class="w-28 h-28 shrink-0 relative">
+              <canvas id="radar-canvas" class="w-full h-full block rounded-full border border-emerald-500/40"></canvas>
+            </div>
+            <div class="flex-1 space-y-1 text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2">
+                <span id="lbl-radar-title" class="font-mono-tech text-xs font-bold text-emerald-300 uppercase tracking-wider">📡 4080 MHz 全天巡检雷达</span>
+                <span id="radar-status-badge" class="font-mono-tech text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/50">已排除 0/4</span>
+              </div>
+              <p id="lbl-act3-intro" class="text-xs text-stone-300 leading-relaxed">
+                大气已扣除（2.3 K），天线与后瓣损耗已算清（0.9 K），仍凭空多出 <strong class="text-amber-300">3.5 K</strong>！逐项排查地面、天体与时间干扰（小心假阳性卫星干扰！）：
+              </p>
+            </div>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button id="btn-act3-nyc" class="btn-tactile p-3 rounded-xl border-2 border-stone-300 bg-white hover:bg-stone-50 text-left cursor-pointer">
               <div class="flex items-center justify-between">
@@ -582,6 +661,20 @@
     </aside>
   </main>
 
+  <!-- ==================== HOW-TO-PLAY & BACKGROUND MODAL ==================== -->
+  <div id="modal-guide" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full vintage-card rounded-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="px-5 py-3.5 bg-[#1B201D] text-white flex items-center justify-between">
+        <div>
+          <h3 id="lbl-guide-modal-t" class="font-bold text-base">📖 背景说明与新手游玩指南</h3>
+          <p id="lbl-guide-modal-s" class="text-xs text-emerald-200">1964 贝尔实验室 · 4080 MHz 射电排错全流程</p>
+        </div>
+        <button id="btn-close-guide" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-sm cursor-pointer">✕</button>
+      </div>
+      <div id="guide-modal-body" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed"></div>
+    </div>
+  </div>
+
   <!-- ==================== COSMOLOGY ARCHIVE MODAL ==================== -->
   <div id="modal-archive" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
     <div class="max-w-2xl w-full vintage-card rounded-2xl overflow-hidden max-h-[88vh] flex flex-col">
@@ -619,11 +712,25 @@
     </div>
   </div>
 
+  <!-- ==================== FLOATING RUBBER STAMP SLAM TOAST ==================== -->
+  <div id="stamp-slam-toast" class="hidden fixed bottom-5 right-5 z-50 pointer-events-none">
+    <div id="stamp-slam-card" class="vintage-card rounded-xl px-4 py-3 shadow-2xl border-2 border-[#C89B3C] flex items-center gap-3 max-w-xs">
+      <span id="stamp-slam-badge" class="stamp-badge px-2.5 py-1 rounded text-xs bg-white shrink-0">印章</span>
+      <div class="text-xs">
+        <div id="stamp-slam-title" class="font-bold text-stone-900">解锁科研印章！</div>
+        <div id="stamp-slam-desc" class="text-[11px] text-stone-600 mt-0.5"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== ENDING / NOBEL CERTIFICATE & CMB SCIENCE SHOWCASE MODAL ==================== -->
   <div id="modal-ending" class="hidden fixed inset-0 z-50 bg-[#141B2D]/94 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="max-w-4xl w-full vintage-card rounded-2xl overflow-hidden shadow-2xl border-4 border-[#C89B3C] my-auto max-h-[94vh] flex flex-col">
-      <div id="ending-header" class="px-6 py-4 bg-[#141B2D] text-center text-white space-y-1 shrink-0">
-        <div id="ending-badge" class="inline-block px-3 py-0.5 rounded-full bg-[#C89B3C] text-[#1A160B] text-xs font-extrabold tracking-widest">TRUE ENDING</div>
+      <div id="ending-header" class="px-6 py-4 bg-[#141B2D] text-center text-white space-y-1 shrink-0 relative">
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <div id="ending-badge" class="inline-block px-3 py-0.5 rounded-full bg-[#C89B3C] text-[#1A160B] text-xs font-extrabold tracking-widest">TRUE ENDING</div>
+          <div id="ending-rank-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500 text-stone-950 text-xs font-mono-tech font-extrabold tracking-wider">RANK S</div>
+        </div>
         <h2 id="ending-title" class="text-2xl sm:text-3xl font-extrabold">🏆 1978 诺贝尔物理学奖</h2>
         <p id="ending-subtitle" class="text-xs sm:text-sm text-amber-200"></p>
       </div>
@@ -685,9 +792,14 @@
         </div>
         <div class="pt-2 flex flex-wrap justify-between items-center gap-3 border-t border-stone-200">
           <div class="text-xs text-stone-500 font-mono-tech" id="ending-stats"></div>
-          <button id="btn-replay" class="btn-brass px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer">
-            🔄 再次重生（1964年5月）
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-copy-cert" class="btn-tactile px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 text-xs sm:text-sm font-bold cursor-pointer">
+              📋 复制诺奖成绩单
+            </button>
+            <button id="btn-replay" class="btn-brass px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer">
+              🔄 再次重生（1964年5月）
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -703,6 +815,8 @@
       let ctx = null;
       let noiseNode = null;
       let noiseGain = null;
+      let rainGain = null;
+      let noiseBuf = null;
       let muted = false;
 
       function init() {
@@ -715,12 +829,12 @@
         ctx = new AudioCtx();
 
         const bufferSize = ctx.sampleRate * 2;
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
+        noiseBuf = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
 
         noiseNode = ctx.createBufferSource();
-        noiseNode.buffer = buffer;
+        noiseNode.buffer = noiseBuf;
         noiseNode.loop = true;
 
         const filter = ctx.createBiquadFilter();
@@ -734,6 +848,16 @@
         noiseNode.connect(filter);
         filter.connect(noiseGain);
         noiseGain.connect(ctx.destination);
+
+        const rainFilter = ctx.createBiquadFilter();
+        rainFilter.type = 'lowpass';
+        rainFilter.frequency.value = 650;
+        rainGain = ctx.createGain();
+        rainGain.gain.value = 0;
+        noiseNode.connect(rainFilter);
+        rainFilter.connect(rainGain);
+        rainGain.connect(ctx.destination);
+
         noiseNode.start();
       }
 
@@ -742,6 +866,14 @@
         if (noiseGain && ctx) {
           noiseGain.gain.setTargetAtTime(muted ? 0 : 0.012, ctx.currentTime, 0.05);
         }
+        if (rainGain && ctx && muted) {
+          rainGain.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+        }
+      }
+
+      function setRainLevel(active) {
+        if (!rainGain || !ctx) return;
+        rainGain.gain.setTargetAtTime(muted || !active ? 0 : 0.032, ctx.currentTime, 0.18);
       }
 
       function setHissLevel(tempK, tvStatic) {
@@ -850,7 +982,59 @@
         });
       }
 
-      return { init, setMuted, setHissLevel, playClick, playAlarm, playChime, playPigeon, playPhoneRing, playFanfare };
+      function playSweep() {
+        if (muted || !ctx || !noiseBuf) return;
+        const src = ctx.createBufferSource();
+        src.buffer = noiseBuf;
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'bandpass';
+        flt.frequency.setValueAtTime(900, ctx.currentTime);
+        flt.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 0.14);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+        src.connect(flt);
+        flt.connect(g);
+        g.connect(ctx.destination);
+        src.start();
+        src.stop(ctx.currentTime + 0.16);
+      }
+
+      function playTapeRip() {
+        if (muted || !ctx || !noiseBuf) return;
+        const src = ctx.createBufferSource();
+        src.buffer = noiseBuf;
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'highpass';
+        flt.frequency.setValueAtTime(2200, ctx.currentTime);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.06, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+        src.connect(flt);
+        flt.connect(g);
+        g.connect(ctx.destination);
+        src.start();
+        src.stop(ctx.currentTime + 0.13);
+      }
+
+      function playRotaryDial() {
+        if (muted || !ctx) return;
+        for (let i = 0; i < 6; i++) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'square';
+          const t = ctx.currentTime + i * 0.065;
+          osc.frequency.setValueAtTime(820 - i * 25, t);
+          g.gain.setValueAtTime(0.04, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.035);
+        }
+      }
+
+      return { init, setMuted, setHissLevel, setRainLevel, playClick, playAlarm, playChime, playPigeon, playPhoneRing, playFanfare, playSweep, playTapeRip, playRotaryDial };
     })();
 
     // ==================== GROUNDED DATA & BILINGUAL CONTENT ====================
@@ -950,7 +1134,7 @@
         pigeonVisible: false,
 
         budget: { atmKnown: false, instKnown: false, pigeonCleaned: false, cmbConfirmed: false },
-        act1: { switchPos: 'antenna', visitedHelium: false, gain: 0.84, heliumLevel: 100, calibrated: false, spoilerClicked: false },
+        act1: { switchPos: 'antenna', visitedHelium: false, gain: 0.84, gainDir: 1, gainLocked: false, timingPausedUntil: 0, heliumLevel: 100, calibrated: false, spoilerClicked: false },
         act2: { elevation: 90, weatherIdx: 0, samples: [], fitted: false, slope: null, intercept: null },
         act3: { nyc: false, galaxy: false, season: false, pol: false, satTriggered: false, conferenceAsked: false },
         act4: {
@@ -1032,11 +1216,17 @@
       $('dialog-body').innerHTML = bodyHtml;
       const actions = $('dialog-actions');
       actions.innerHTML = '';
+      const isChoice = buttons.length > 1;
+      actions.className = isChoice
+        ? 'px-5 py-3.5 bg-stone-100 border-t border-stone-200 flex flex-col gap-2'
+        : 'px-5 py-3 bg-stone-100 border-t border-stone-200 flex justify-end gap-2';
       buttons.forEach((btn) => {
         const b = document.createElement('button');
-        b.className = btn.primary
-          ? 'btn-brass px-4 py-1.5 rounded-lg text-xs font-bold cursor-pointer'
-          : 'px-4 py-1.5 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-bold cursor-pointer';
+        if (isChoice) {
+          b.className = 'btn-tactile w-full text-left px-3.5 py-2.5 rounded-xl bg-white hover:bg-amber-50 border border-stone-300 hover:border-amber-500 text-stone-900 text-xs font-semibold cursor-pointer shadow-sm';
+        } else {
+          b.className = 'btn-brass px-4 py-1.5 rounded-lg text-xs font-bold cursor-pointer';
+        }
         b.textContent = btn.label;
         b.addEventListener('click', () => {
           $('modal-dialog').classList.add('hidden');
@@ -1047,6 +1237,33 @@
       $('modal-dialog').classList.remove('hidden');
     }
 
+    let stampSlamTimer = null;
+    function flashEl(el, cls) {
+      if (!el) return;
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+    }
+
+    function spawnDustBurst(container, xPct, yPct, color) {
+      if (!container) return;
+      for (let i = 0; i < 6; i++) {
+        const p = document.createElement('span');
+        p.className = 'dust-particle rounded-full';
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.5;
+        const dist = 16 + Math.random() * 18;
+        p.style.left = `${xPct}%`;
+        p.style.top = `${yPct}%`;
+        p.style.width = '6px';
+        p.style.height = '6px';
+        p.style.backgroundColor = color;
+        p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        container.appendChild(p);
+        setTimeout(() => p.remove(), 500);
+      }
+    }
+
     function unlockStamp(stampId) {
       if (state.stamps.has(stampId)) return;
       state.stamps.add(stampId);
@@ -1055,6 +1272,16 @@
         SoundFX.playChime();
         showToast(T(`💮 解锁科研印章：【${st.label.zh}】`, `💮 Stamp Unlocked: [${st.label.en}]`), st.desc[lang]);
         addLog(`解锁印章【${st.label.zh}】：${st.desc.zh}`, `Stamp unlocked [${st.label.en}]: ${st.desc.en}`, 'success');
+        const wrap = $('stamp-slam-toast');
+        const badge = $('stamp-slam-badge');
+        badge.textContent = st.label[lang];
+        badge.style.color = st.color;
+        $('stamp-slam-title').textContent = T('💮 新科研印章已盖章！', '💮 New Stamp Earned!');
+        $('stamp-slam-desc').textContent = st.desc[lang];
+        wrap.classList.remove('hidden');
+        flashEl(badge, 'stamp-slam');
+        if (stampSlamTimer) clearTimeout(stampSlamTimer);
+        stampSlamTimer = setTimeout(() => wrap.classList.add('hidden'), 3200);
       }
       updateHUD();
     }
@@ -1114,14 +1341,24 @@
         '直面液氦蒸发、水汽噪点、鸽子反击与信息迷雾，从 4080 MHz 底噪中揭开 138 亿年前的宇宙第一缕光',
         'Battle boiling liquid helium, stormy water vapor, homing pigeons & intel fog to uncover the 13.8-billion-year-old Big Bang glow at 4080 MHz'
       );
+      $('title-bg-heading').textContent = T('📜 1964 历史背景', '📜 1964 Historical Setting');
       $('title-role').innerHTML = T(
-        '<strong class="text-stone-900">你的身份：</strong>1964 年 5 月，你重生在克劳福德山实验室，接手了这台 20 英尺号角天线。',
-        '<strong class="text-stone-900">Your Role:</strong> Reborn at Crawford Hill in May 1964, you inherit Bell Labs\' 20-foot horn-reflector antenna.'
+        '1964 年 5 月，新泽西贝尔实验室把原本用于 Echo/Telstar 卫星通信的 <strong>20 英尺号角天线</strong>交给了射电天文学家。你原本只想在 4080 MHz 做系统定标并观测银河系晕，却意外撞上了一股全天挥之不去的诡异底噪。',
+        'In May 1964, Bell Labs in Holmdel, NJ handed over its <strong>20-foot Echo/Telstar satellite horn antenna</strong> for radio astronomy. You only meant to calibrate at 4080 MHz and map the Milky Way halo—until an unexplained sky-wide hiss refused to vanish.'
       );
       $('title-challenge').innerHTML = T(
-        '<strong class="text-stone-900">全新挑战：</strong>普林斯顿的动向藏在<strong>信息迷雾</strong>中；你必须对抗仪器漂移、恶劣天气、突发故障与归巢鸽，并把握住关键的学术人脉！',
-        '<strong class="text-stone-900">The Challenge:</strong> Princeton\'s rival team is hidden in <strong>intel fog</strong>. Outlast gain drift, clouds, coax faults & pigeons—and don\'t miss your academic lifeline!'
+        '彼时宇宙学正陷入<strong>“稳恒态 vs 热大爆炸”</strong>的世纪之争，而 60 公里外的普林斯顿团队也正在暗中搜寻大爆炸余晖——你能否用严谨的排错抢先揭开真相？',
+        'Cosmology was locked in the <strong>Steady-State vs. Hot Big Bang</strong> debate, and 60 km away at Princeton a rival group was secretly hunting Big Bang relic radiation. Can your systematic troubleshooting crack it first?'
       );
+      $('title-howto-heading').textContent = T('🧭 新玩家 3 步上手', '🧭 Quick 3-Step Guide');
+      $('title-howto-list').innerHTML = T(
+        '<li><strong>跟着操作指引条走：</strong>每一幕面板顶部都有实时勾选的任务步骤，照做即可推进。</li><li><strong>盯紧示波器与预算表：</strong>通过定标、仰角扫描、全天排查和清鸽粪，逐项剥离 6.7 K 中的已知噪声。</li><li><strong>凭科研直觉做抉择：</strong>面对突发故障、天气变化与学术交流邀请，你的选择会导向 6 种不同结局。</li>',
+        '<li><strong>Follow the Live Checklist:</strong> Every act has a step-by-step mission bar right above the controls.</li><li><strong>Watch the CRT & Budget Bar:</strong> Calibrate, scan elevations, patrol the sky, and scrub the horn to isolate the 3.5 K excess.</li><li><strong>Trust Your Scientific Instincts:</strong> Weather, faults, and networking choices branch into 6 different endings.</li>'
+      );
+      $('title-tip-footer').textContent = T('💡 游玩中随时可点击顶部【📖 指南】查看背景说明与界面图解。', '💡 Click [📖 Guide] in the top bar anytime for historical background & controls.');
+      $('btn-open-guide').textContent = T('📖 指南', '📖 Guide');
+      $('lbl-guide-modal-t').textContent = T('📖 背景说明与新手游玩指南', '📖 Historical Background & How to Play');
+      $('lbl-guide-modal-s').textContent = T('1964 贝尔实验室 · 4080 MHz 射电排错全流程', 'Bell Labs 1964 · 4080 MHz Radio Troubleshooting Guide');
       $('btn-start-game').textContent = T('开始重生（1964.05）→', 'Start Rebirth (May 1964) →');
 
       // HUD
@@ -1171,10 +1408,13 @@
       $('lbl-act1-sw').textContent = T('1. 低损耗比较开关（0.027 dB）', '1. Low-Loss Comparison Switch (0.027 dB)');
       $('btn-sw-helium').innerHTML = T('❄️ 液氦冷负载<br/><span class="font-mono-tech font-normal text-[11px]">~4.2 K 基准</span>', '❄️ Liquid Helium<br/><span class="font-mono-tech font-normal text-[11px]">~4.2 K Cold Load</span>');
       $('btn-sw-antenna').innerHTML = T('📡 号角天线<br/><span class="font-mono-tech font-normal text-[11px]">天顶 90°</span>', '📡 Horn Antenna<br/><span class="font-mono-tech font-normal text-[11px]">Zenith 90°</span>');
-      $('lbl-act1-sw-hint').textContent = T('注意：行波脉泽存在轻微 1/f 温漂，切到液氦稳住增益在 1.00x (±0.03) 附近立刻锁定！', 'Tip: The maser has 1/f gain drift—switch to Liquid Helium, steady gain at 1.00x (±0.03), and lock calibration!');
-      $('lbl-act1-gain').textContent = T('2. 行波脉泽增益微调（温漂中）', '2. Maser Gain Trim (Drifting)');
-      $('lbl-act1-target').textContent = T('目标: 1.00x (±0.03)', 'Target: 1.00x (±0.03)');
-      $('btn-act1-calibrate').textContent = T('锁定定标并记录 4080 MHz 基线', 'Lock Calibration & Record 4080 MHz Baseline');
+      $('lbl-act1-sw-hint').textContent = T('提示：仅切换至【❄️ 液氦冷负载】时杜瓦瓶才开始消耗液氦；接入后在右侧窄绿区精准停针锁定增益！', 'Tip: Liquid helium boils off ONLY while switched to [❄️ Liquid Helium]. Switch over, then stop the needle inside the narrow green zone!');
+      $('lbl-act1-gain').textContent = T('2. 行波脉泽增益锁相（窄区停针）', '2. Maser Gain Lock (Timing Bar)');
+      $('lbl-act1-target').textContent = T('窄区目标: 0.97x – 1.03x', 'Target Zone: 0.97x – 1.03x');
+      $('btn-act1-stop-gain').textContent = state.act1.gainLocked
+        ? T('✅ 增益已锁相', '✅ Gain Locked')
+        : T('🎯 停针锁定 (Space)', '🎯 Stop & Lock (Space)');
+      $('btn-act1-calibrate').textContent = T('完成定标 →', 'Finish Cal →');
       $('lbl-spoiler-desc').innerHTML = T('<strong>⚡ 重生者内心冲动：</strong>等等，我上辈子学过宇宙学啊！这不就是大爆炸余晖吗？要不直接剧透拿诺奖？', '<strong>⚡ Reborn Urge:</strong> Wait—I studied cosmology in my past life! Why not spoil the 2.725 K CMB right now?');
       $('btn-spoiler-gag').textContent = T('直接投稿：这是 2.725 K CMB！', 'Submit Now: "It\'s 2.725 K CMB!"');
 
@@ -1188,9 +1428,10 @@
       $('lbl-fit-hint').textContent = T('提示：若在多云/阵雨时采点，会出现红色水汽离群点拉歪斜率，可点击红点或上方按钮剔除！', 'Tip: Sampling in clouds/rain creates red water-vapor outliers—click red dots or Purge Outliers to clean!');
 
       // Act 3
+      $('lbl-radar-title').textContent = T('📡 4080 MHz 全天巡检雷达', '📡 4080 MHz All-Sky Radar');
       $('lbl-act3-intro').innerHTML = T(
-        '大气已扣除（2.3 K），天线与后瓣损耗已算清（0.9 K），仍凭空多出 <strong>3.5 K</strong>！逐项排查地面、天体与时间干扰（小心假阳性卫星干扰！）：',
-        'Atmosphere (2.3 K) and hardware (0.9 K) are subtracted, yet <strong>3.5 K</strong> remains! Rule out terrestrial, cosmic & seasonal sources:'
+        '大气已扣除（2.3 K），天线与后瓣损耗已算清（0.9 K），仍凭空多出 <strong class="text-amber-300">3.5 K</strong>！逐项排查地面、天体与时间干扰（小心假阳性卫星干扰！）：',
+        'Atmosphere (2.3 K) and hardware (0.9 K) are subtracted, yet <strong class="text-amber-300">3.5 K</strong> remains! Rule out terrestrial, cosmic & seasonal sources:'
       );
       $('lbl-act3-nyc-t').textContent = T('🏙️ 指向纽约市方向', '🏙️ Point at New York City');
       $('lbl-act3-nyc-d').textContent = T('检验 40 公里外的纽约城市射电干扰是否漏进主瓣。', 'Check if urban radio noise from NYC (40 km away) leaks into the beam.');
@@ -1265,6 +1506,7 @@
         'Before 1965, cosmology was often seen as speculative philosophy. Your stubborn 3.5 K residual ended the Steady-State vs. Big Bang debate and launched three generations of space missions (<strong>COBE → WMAP → Planck</strong>, winning another Nobel Prize in 2006). From CMB acoustic peaks, cosmologists nailed down the universe\'s 13.8-billion-year age, flat geometry, and dark matter/dark energy recipe—all starting from the 3.5 K hiss you refused to ignore.'
       );
       $('lbl-ending-stamps').textContent = T('本次重生获得的科研印章：', 'Stamps Earned This Run:');
+      $('btn-copy-cert').textContent = T('📋 复制诺奖成绩单', '📋 Copy Certificate');
       $('btn-replay').textContent = T('🔄 再次重生（1964年5月）', '🔄 Play Again (May 1964)');
 
       // Refresh dynamic panels
@@ -1275,6 +1517,7 @@
       if (state.act === 2) drawFitChart();
       if (state.act === 4) renderHornInterior();
       if (state.act === 5) drawRedshiftWave();
+      if (!$('modal-guide').classList.contains('hidden')) renderGuideModal();
       if (!$('modal-archive').classList.contains('hidden')) renderArchivesModal();
       if (!$('modal-stamps').classList.contains('hidden')) renderStampsModal();
       if (state.ended && currentEndingType) renderEndingContent(currentEndingType);
@@ -1293,6 +1536,124 @@
       $('workbench-act-badge').textContent = h[0];
       $('workbench-title').textContent = h[1];
       $('workbench-goal').textContent = h[2];
+      renderActGuide();
+    }
+
+    function renderActGuide() {
+      const ctxEl = $('act-scene-context');
+      const listEl = $('act-checklist');
+      if (!ctxEl || !listEl || !state) return;
+
+      let contextText = '';
+      let steps = [];
+
+      if (state.act === 1) {
+        contextText = T(
+          '📖 背景：这台号角天线刚从卫星通信退役。要做射电天文，必须先用 4.2 K 液氦冷负载给接收机定准绝对零点，才能知道天顶到底有多“吵”。',
+          '📖 Context: Freshly retired from satellite links, this horn must first be calibrated against a 4.2 K liquid-helium cold load before you can trust its zenith temperature.'
+        );
+        steps = [
+          { done: state.act1.visitedHelium, text: T('① 点击【❄️ 液氦冷负载】启动 4.2 K 基准', '① Click [❄️ Liquid Helium] to engage 4.2 K load') },
+          { done: state.act1.gainLocked, text: T('② 指针滑入绿区时点【🎯 停针锁定】或按空格', '② Hit [🎯 Stop & Lock] or Space in green zone') },
+          { done: state.act1.calibrated, text: T('③ 点击【完成定标 →】进入第二幕', '③ Click [Finish Cal →] for Act 2') }
+        ];
+      } else if (state.act === 2) {
+        contextText = T(
+          '📖 背景：天顶测出高达 6.9 K！但地球大气层也会发出微波热辐射。把天线压低，穿过的大气越厚（∝ csc θ），用直线斜率就能精准剥离大气贡献。',
+          '📖 Context: Zenith reads 6.9 K! Earth\'s atmosphere emits microwaves proportional to airmass (csc θ). Tip the horn down to fit the slope and subtract the atmosphere.'
+        );
+        const cleanCount = state.act2.samples.filter((x) => !x.isOutlier).length;
+        const hasOutlier = state.act2.samples.some((x) => x.isOutlier);
+        const els = state.act2.samples.map((x) => x.el);
+        const spanOk = els.length >= 2 && (Math.max(...els) - Math.min(...els)) >= 35;
+        steps = [
+          { done: cleanCount >= 4, text: T(`① 等【☀️ 晴朗】拖仰角采 ≥4 点 (${cleanCount}/4)`, `① Wait for ☀️ Clear & sample ≥4 angles (${cleanCount}/4)`) },
+          { done: spanOk && !hasOutlier, text: T('② 覆盖高/低仰角(如 90° 与 25°)且无红点', '② Span high/low angles (e.g. 90° & 25°), no red outliers') },
+          { done: state.act2.fitted, text: T('③ 点击【线性拟合】剥离大气', '③ Click [Linear Fit]') }
+        ];
+      } else if (state.act === 3) {
+        contextText = T(
+          '📖 背景：扣完大气（2.3 K）与硬件损耗（0.9 K），依然凭空多出 3.5 K！科学排错必须逐一排除纽约市、银河系、季节变化与偏振可能。',
+          '📖 Context: After subtracting atmosphere (2.3 K) and hardware (0.9 K), 3.5 K remains! Systematically rule out NYC, the Milky Way, seasons, and polarization.'
+        );
+        const doneCount = [state.act3.nyc, state.act3.galaxy, state.act3.season, state.act3.pol].filter(Boolean).length;
+        steps = [
+          { done: doneCount === 4, text: T(`① 依次点击下方 4 项排查卡片 (${doneCount}/4)`, `① Click all 4 inspection cards below (${doneCount}/4)`) },
+          { done: state.act3.conferenceAsked, text: T('② 应对过境卫星假警报与会议抉择', '② Handle satellite spike & conference choice') },
+          { done: false, text: T('③ 点击右下角进入第四幕查硬件', '③ Proceed to Act 4') }
+        ];
+      } else if (state.act === 4) {
+        contextText = T(
+          '📖 背景：全天各向同性且无季节变化——难道噪声藏在天线内部？打开波导喉部，竟发现一对鸽子和厚厚的“白色介电质”（室温介质会辐射热噪声）。',
+          '📖 Context: Isotropic and constant all year—could the noise be inside the horn? Inside the throat sit nesting pigeons and room-temperature "white dielectric" droppings.'
+        );
+        const poopLeft = state.act4.droppings.filter((d) => !d.cleaned).length;
+        const seamLeft = state.act4.seams.filter((x) => !x.taped).length;
+        steps = [
+          { done: state.act4.pigeonsReleased, text: T('① 先点【🕊️ 装笼放生鸽子】防反击', '① First click [🕊️ Cage & Release Pigeons]') },
+          { done: poopLeft === 0 && seamLeft === 0, text: T(`② 点掉全部介电质与铆钉缝隙 (余 ${poopLeft + seamLeft})`, `② Click all droppings & seams (${poopLeft + seamLeft} left)`) },
+          { done: !state.coaxLoose && poopLeft === 0 && seamLeft === 0 && state.act4.pigeonsReleased, text: T('③ 确保顶部接头正常后进入第五幕', '③ Ensure coax is tight & proceed to Act 5') }
+        ];
+      } else {
+        contextText = T(
+          '📖 背景：鸽粪清净、胶带封满，3.5 K 依然纹丝不动！这是宇宙 38 万岁时 3000 K 火球经 1100 倍红移留下的余晖。现在到了决定历史走向的终局时刻。',
+          '📖 Context: Horn spotless, 3.5 K unshaken! This is the 3000 K fireball at 380,000 years redshifted 1100× into microwaves. Time to decide how to bring it to the world.'
+        );
+        if (state.networkScore >= 1) {
+          steps = [
+            { done: state.act5.redshiftExplored, text: T('① 向左拖红移滑块观察 3000 K → 2.7 K', '① Drag redshift slider left (3000 K → 2.7 K)') },
+            { done: state.act5.calledBurke && state.act5.calledDicke, text: T('② 依次接听伯克来电并致电普林斯顿迪克', '② Answer Burke, then call Robert Dicke') },
+            { done: state.ended, text: T('③ 商定论文措辞并发表 ApJ 快报', '③ Choose ApJ wording & publish') }
+          ];
+        } else {
+          steps = [
+            { done: state.act5.redshiftExplored, text: T('① 向左拖红移滑块观察 3000 K → 2.7 K', '① Drag redshift slider left (3000 K → 2.7 K)') },
+            { done: state.ended, text: T('② 未获普林斯顿线索：选择查阅资料室或直接硬投', '② No Princeton tip: search library or submit raw data') }
+          ];
+        }
+      }
+
+      ctxEl.textContent = contextText;
+      listEl.innerHTML = steps.map((st) => st.done
+        ? `<span class="text-emerald-800 line-through opacity-75">✅ ${st.text}</span>`
+        : `<span class="text-indigo-900 font-semibold">👉 ${st.text}</span>`
+      ).join('');
+    }
+
+    function renderGuideModal() {
+      $('guide-modal-body').innerHTML = T(`
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+          <div class="font-bold text-amber-950">📜 故事背景：1964 年克劳福德山的意外发现</div>
+          <p>1964 年，贝尔实验室的阿诺·彭齐亚斯与罗伯特·威尔逊接手了原本用于 Echo/Telstar 卫星通信的 <strong>20 英尺号角反射天线</strong>。他们本想在 4080 MHz（波长 7.35 cm）测量银河系晕的射电辐射，却在定标时发现了一股全天均匀、昼夜四季不变的 <strong>3.5 K 多余噪声</strong>。</p>
+          <p>当时宇宙学正激烈争论宇宙是永恒不变的“稳恒态”，还是源于炽热的“大爆炸”。就在 60 公里外的普林斯顿大学，迪克与皮布尔斯团队正自制天线搜寻大爆炸余晖——一场改变人类宇宙观的科学竞速悄然展开。</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-bold text-stone-900">🎮 界面与核心机制说明</div>
+          <ul class="list-disc list-inside space-y-1 text-stone-700">
+            <li><strong>蓝色操作指引条：</strong>每一幕控制区顶部都会实时显示当前要做的 1-2-3 步骤，完成后自动打钩。</li>
+            <li><strong>天顶噪声预算表：</strong>实测总温度约 6.7–6.9 K，你要依次剥离大气（2.3 K）、硬件损耗（0.9 K）和鸽粪（~0.2 K），把顽固的 3.5 K 逼出原形。</li>
+            <li><strong>普林斯顿情报（迷雾）与人脉：</strong>你并不知道对手精确进度；喝咖啡听八卦或参加学术会议可打听风声并积累人脉，直接影响第五幕路线。</li>
+            <li><strong>血压计与咖啡：</strong>遇到离群噪点、假警报或鸽子反击会涨血压；点顶部【☕ 喝咖啡】可降压并刷出 1960s 实验室趣闻。</li>
+            <li><strong>自由探索彩蛋：</strong>试试 CRT 上的【📺 电视旋钮】、第一幕【重生剧透投稿】，以及第四幕之后飞回来的归巢鸽！</li>
+          </ul>
+        </div>
+      `, `
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+          <div class="font-bold text-amber-950">📜 Historical Setting: Crawford Hill, 1964</div>
+          <p>In 1964, Bell Labs radio astronomers Arno Penzias and Robert Wilson repurposed the <strong>20-foot Holmdel Horn Antenna</strong> (built for Echo/Telstar satellite links) to study the Milky Way halo at 4080 MHz (7.35 cm). Instead, they hit an isotropic, unpolarized <strong>3.5 K excess noise</strong> that refused to go away.</p>
+          <p>Cosmology was divided between the eternal Steady-State model and the Hot Big Bang. Just 60 km away at Princeton, Dicke and Peebles were building a small rooftop horn to search for that exact Big Bang afterglow.</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-bold text-stone-900">🎮 Interface & Mechanics</div>
+          <ul class="list-disc list-inside space-y-1 text-stone-700">
+            <li><strong>Live Mission Bar:</strong> Each act shows a real-time 1-2-3 checklist right above the controls that ticks off as you go.</li>
+            <li><strong>Noise Budget Bar:</strong> Zenith total is ~6.7–6.9 K. Subtract Atmosphere (2.3 K), Hardware (0.9 K), and Pigeons (~0.2 K) to isolate the stubborn 3.5 K excess.</li>
+            <li><strong>Princeton Intel Fog & Network:</strong> Your rivals' exact progress is hidden. Grab coffee or attend conferences to pick up rumors and unlock the historic Act 5 phone chain.</li>
+            <li><strong>Stress & Coffee:</strong> Weather outliers, satellite false alarms, and pigeons raise stress; click [☕ Coffee] to relax and read 1960s Bell Labs memos.</li>
+            <li><strong>Easter Eggs:</strong> Try the [📺 TV Knob] on the CRT, the Act 1 Reborn Spoiler button, and shooing away the returning homing pigeons!</li>
+          </ul>
+        </div>
+      `);
     }
 
     // ==================== BACKGROUND SIMULATION TICK ====================
@@ -1301,22 +1662,13 @@
       tickInterval = setInterval(() => {
         if (!state || !state.started || state.ended) return;
 
-        if (state.act === 1 && !state.act1.calibrated) {
-          state.act1.heliumLevel = Math.max(0, state.act1.heliumLevel - 2.2);
+        if (state.act === 1 && !state.act1.calibrated && state.act1.switchPos === 'helium') {
+          state.act1.heliumLevel = Math.max(0, state.act1.heliumLevel - 2.4);
           $('act1-helium-bar').style.width = `${state.act1.heliumLevel}%`;
           $('act1-helium-pct').textContent = `${Math.round(state.act1.heliumLevel)}%`;
           $('act1-helium-bar').className = state.act1.heliumLevel < 25
             ? 'h-full bg-rose-600 transition-all duration-300'
             : 'h-full bg-sky-600 transition-all duration-300';
-
-          if (Math.random() < 0.65) {
-            const drift = (Math.random() < 0.5 ? -0.01 : 0.01);
-            state.act1.gain = Math.max(0.80, Math.min(1.20, Number((state.act1.gain + drift).toFixed(2))));
-            $('act1-gain-slider').value = state.act1.gain.toFixed(2);
-            $('act1-gain-val').textContent = `${state.act1.gain.toFixed(2)}x`;
-            state.currentTemp = (state.act1.switchPos === 'helium' ? 4.20 : 6.90) * state.act1.gain;
-            updateHUD();
-          }
         }
 
         if (state.act === 2 && !state.act2.fitted) {
@@ -1335,6 +1687,7 @@
       $('act2-weather-text').textContent = lang === 'en' ? w.en : w.zh;
       $('act2-weather-bar').className = `p-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${w.bg}`;
 
+      SoundFX.setRainLevel(state.act === 2 && state.act2.weatherIdx === 2 && !state.ended);
       if (state.act === 2 && !state.satAlarmActive) {
         const csc = 1 / Math.sin((state.act2.elevation * Math.PI) / 180);
         state.currentTemp = 4.6 + 2.3 * csc + w.bias;
@@ -1404,10 +1757,33 @@
           : T(`未解释总底噪 ${rem} K`, `Unexplained Total ${rem} K`);
         $('budget-status-tag').textContent = state.budget.atmKnown ? T('还剩 3.5 K 幽灵底噪！', '3.5 K Ghost Hiss Remains!') : T('排查中', 'Investigating');
       }
+      const heStatus = $('act1-helium-status');
+      if (heStatus) {
+        if (state.act === 1 && state.act1.switchPos === 'helium' && !state.act1.calibrated) {
+          heStatus.textContent = T('🔥 接入消耗中', '🔥 Boiling Off');
+          heStatus.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 whitespace-nowrap font-bold';
+        } else {
+          heStatus.textContent = T('❄️ 待机保冷', '❄️ Standby');
+          heStatus.className = 'text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 whitespace-nowrap';
+        }
+      }
+      const radarBadge = $('radar-status-badge');
+      if (radarBadge) {
+        const done3 = [state.act3.nyc, state.act3.galaxy, state.act3.season, state.act3.pol].filter(Boolean).length;
+        if (state.satAlarmActive) {
+          radarBadge.textContent = T('🚨 过境卫星侵入!', '🚨 SATELLITE IN BEAM!');
+          radarBadge.className = 'font-mono-tech text-[11px] px-2 py-0.5 rounded bg-rose-700 text-white border border-rose-400 animate-pulse';
+        } else {
+          radarBadge.textContent = T(`已排除 ${done3}/4`, `Cleared ${done3}/4`);
+          radarBadge.className = 'font-mono-tech text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/50';
+        }
+      }
+      renderActGuide();
     }
 
     function switchAct(newAct) {
       state.act = newAct;
+      SoundFX.setRainLevel(newAct === 2 && state.act2.weatherIdx === 2 && !state.ended);
       for (let i = 1; i <= 5; i++) {
         $(`panel-act-${i}`).classList.toggle('hidden', i !== newAct);
       }
@@ -1445,7 +1821,7 @@
               ),
               [
                 {
-                  label: T('借给他们一天（血压 -15%，但耗时）', 'Lend for a day (Stress -15%, costs time)'),
+                  label: T('A. 借给卫星部门测试一天，顺便换取液氦与转盘维护', 'A. Lend the horn for a day in exchange for helium & track tuning'),
                   primary: false,
                   onClick: () => {
                     addStress(-15);
@@ -1454,7 +1830,7 @@
                   }
                 },
                 {
-                  label: T('婉拒！天文排错不能停（保进度，血压 +6%）', 'Decline! Keep observing (Saves time, Stress +6%)'),
+                  label: T('B. 婉拒借用，趁晴朗天气抓紧推进自己的射电排错', 'B. Politely decline and protect our clear-sky observing window'),
                   primary: true,
                   onClick: () => {
                     addStress(6);
@@ -1511,7 +1887,7 @@
               ),
               [
                 {
-                  label: T('展示严谨的 csc(θ) 与全天各向同性数据', 'Show rigorous csc(θ) & isotropy data'),
+                  label: T('A. 摊开实验本，用 csc(θ) 拟合与全天各向同性数据汇报进展', 'A. Walk him through the csc(θ) fit and all-sky isotropy records'),
                   primary: true,
                   onClick: () => {
                     addStress(-10);
@@ -1519,7 +1895,7 @@
                   }
                 },
                 {
-                  label: T('实话实说：“我们正在清理白色介电质！”', 'Be honest: "We are scrubbing white dielectric!"'),
+                  label: T('B. 坦诚现状：“我们刚发现天线里住着鸽子，正在清理白色介电质！”', 'B. Tell it straight: "We found pigeons inside and are scrubbing white dielectric!"'),
                   primary: false,
                   onClick: () => {
                     addStress(12);
@@ -1658,8 +2034,105 @@
         crtCtx.fillText(modeLabel, 10, 18);
       }
 
+      // Act 1 Timing-Bar Needle Oscillation
+      if (state && state.started && !state.ended && state.act === 1 && !state.act1.gainLocked) {
+        const now = performance.now();
+        if (now >= state.act1.timingPausedUntil) {
+          const speed = state.act1.switchPos === 'helium' ? 0.0082 : 0.0062;
+          state.act1.gain += state.act1.gainDir * speed;
+          if (state.act1.gain >= 1.20) { state.act1.gain = 1.20; state.act1.gainDir = -1; }
+          if (state.act1.gain <= 0.80) { state.act1.gain = 0.80; state.act1.gainDir = 1; }
+          const pct = ((state.act1.gain - 0.80) / 0.40) * 100;
+          const needle = $('act1-timing-needle');
+          if (needle) needle.style.left = `${pct.toFixed(2)}%`;
+          $('act1-gain-val').textContent = `${state.act1.gain.toFixed(2)}x`;
+          state.currentTemp = (state.act1.switchPos === 'helium' ? 4.20 : 6.90) * state.act1.gain;
+          $('readout-temp').textContent = Math.max(0.5, state.currentTemp).toFixed(2);
+        }
+      }
+
+      // Act 3 Phosphor-Green Sky-Scan Radar
+      if (state && state.act === 3) {
+        drawAct3Radar(crtPhase * 0.08);
+      }
+
       crtPhase += 0.35;
       rafId = requestAnimationFrame(drawCRT);
+    }
+
+    function drawAct3Radar(angle) {
+      const c = $('radar-canvas');
+      if (!c) return;
+      const dpr = window.devicePixelRatio || 1;
+      const size = c.parentElement.clientWidth || 112;
+      if (c.width !== Math.floor(size * dpr) || c.height !== Math.floor(size * dpr)) {
+        c.width = Math.floor(size * dpr);
+        c.height = Math.floor(size * dpr);
+      }
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cx = size / 2, cy = size / 2, r = size / 2 - 4;
+
+      ctx.fillStyle = '#07120B';
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.strokeStyle = 'rgba(57, 255, 136, 0.22)';
+      ctx.lineWidth = 1;
+      [0.35, 0.68, 1].forEach((k) => {
+        ctx.beginPath(); ctx.arc(cx, cy, r * k, 0, Math.PI * 2); ctx.stroke();
+      });
+      ctx.beginPath();
+      ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy);
+      ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, r);
+      grad.addColorStop(0, 'rgba(57, 255, 136, 0.36)');
+      grad.addColorStop(1, 'rgba(57, 255, 136, 0.04)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, r, -0.45, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#39FF88';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(r, 0); ctx.stroke();
+      ctx.restore();
+
+      const pts = [
+        { k: 'nyc', ax: 0.62, ay: -0.48, lbl: 'NY' },
+        { k: 'galaxy', ax: -0.58, ay: -0.42, lbl: 'MW' },
+        { k: 'season', ax: -0.52, ay: 0.55, lbl: 'YR' },
+        { k: 'pol', ax: 0.54, ay: 0.52, lbl: 'POL' }
+      ];
+      pts.forEach((p) => {
+        const px = cx + p.ax * r;
+        const py = cy + p.ay * r;
+        const cleared = state.act3[p.k];
+        ctx.fillStyle = cleared ? '#34D399' : '#FBBF24';
+        ctx.beginPath();
+        ctx.arc(px, py, cleared ? 3.5 : 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = cleared ? '#A7F3D0' : '#FDE68A';
+        ctx.font = 'bold 8px monospace';
+        ctx.fillText(p.lbl, px - 7, py - 5);
+      });
+
+      if (state.satAlarmActive) {
+        const sx = cx + Math.cos(angle * 2.2) * r * 0.52;
+        const sy = cy + Math.sin(angle * 2.2) * r * 0.35;
+        ctx.fillStyle = '#FB7185';
+        ctx.shadowColor = '#FB7185';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
     }
 
     // ==================== ACT 2: CSC(THETA) SCATTER & OUTLIER CLEANING ====================
@@ -1791,7 +2264,8 @@
             $('tool-tape').className = 'btn-tactile px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-stone-300 bg-white text-stone-700 cursor-pointer';
           }
           d.cleaned = true;
-          SoundFX.playClick(680, 0.05);
+          SoundFX.playSweep();
+          spawnDustBurst($('horn-spots-layer'), d.x, d.y, '#F5F5F4');
           state.currentTemp = Math.max(6.70, state.currentTemp - 0.03);
 
           if (!state.act4.pigeonsReleased && Math.random() < 0.45) {
@@ -1830,7 +2304,8 @@
               $('tool-broom').className = 'btn-tactile px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-stone-300 bg-white text-stone-700 cursor-pointer';
             }
             s.taped = true;
-            SoundFX.playClick(420, 0.06);
+            SoundFX.playTapeRip();
+            spawnDustBurst($('horn-spots-layer'), s.x, s.y, '#94A3B8');
             checkAct4Progress();
             renderHornInterior();
             updateHUD();
@@ -2254,9 +2729,25 @@
         }).join('');
       }
 
+      let rank = 'B';
+      let rankCls = 'bg-stone-300 text-stone-900';
+      if (type === 'nobel' && state.stamps.size >= 5 && state.stress <= 70) {
+        rank = 'S';
+        rankCls = 'bg-amber-400 text-stone-950';
+      } else if (type === 'nobel' || type === 'solo_victory') {
+        rank = 'A';
+        rankCls = 'bg-emerald-400 text-stone-950';
+      }
+      const rankEl = $('ending-rank-badge');
+      if (rankEl) {
+        rankEl.textContent = T(`科研评级 ${rank}`, `RANK ${rank}`);
+        rankEl.className = `inline-block px-2.5 py-0.5 rounded-full text-xs font-mono-tech font-extrabold tracking-wider ${rankCls}`;
+      }
+      state.lastRank = rank;
+
       $('ending-stats').textContent = T(
-        `普林斯顿真实进度 ${state.princetonProgress}% · 人脉 ${state.networkScore}/2 · 印章 ${state.stamps.size}/${STAMPS.length} · 档案 ${state.archives.size}/${ARCHIVES.length}`,
-        `Princeton True Progress ${state.princetonProgress}% · Network ${state.networkScore}/2 · Stamps ${state.stamps.size}/${STAMPS.length} · Archives ${state.archives.size}/${ARCHIVES.length}`
+        `评级 ${rank} · 普林斯顿进度 ${state.princetonProgress}% · 人脉 ${state.networkScore}/2 · 印章 ${state.stamps.size}/${STAMPS.length} · 档案 ${state.archives.size}/${ARCHIVES.length}`,
+        `Rank ${rank} · Princeton ${state.princetonProgress}% · Network ${state.networkScore}/2 · Stamps ${state.stamps.size}/${STAMPS.length} · Archives ${state.archives.size}/${ARCHIVES.length}`
       );
 
       if (type === 'nobel' || type === 'solo_victory') {
@@ -2305,8 +2796,8 @@
         state.started = true;
         $('title-screen').classList.add('hidden');
         addLog(
-          '重生成功！1964年5月，接手贝尔实验室 20 英尺号角天线（4080 MHz）。液氦正在缓慢挥发，请尽快定标！',
-          'Rebirth complete! May 1964: you take over the 20-ft Holmdel Horn (4080 MHz). Liquid helium is boiling off—calibrate fast!',
+          '重生成功！1964年5月，接手贝尔实验室 20 英尺号角天线（4080 MHz）。点击【❄️ 液氦冷负载】后将开始消耗液氦，请在窄绿区精准停针锁相！',
+          'Rebirth complete! May 1964: you take over the 20-ft Holmdel Horn (4080 MHz). Liquid helium starts boiling off once you switch to Cold Load—lock gain in the green zone!',
           'info'
         );
         startSimulationLoop();
@@ -2325,6 +2816,7 @@
         state.coaxLoose = false;
         $('fault-banner').classList.add('hidden');
         $('crt-led').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+        flashEl($('crt-canvas').parentElement, 'flash-success');
         unlockStamp('coax_mechanic');
         addLog('🔧 成功拧紧波导同轴接头，CRT 读数恢复稳定！', '🔧 Tightened waveguide coax connector—CRT signal stabilized!', 'success');
         updateHUD();
@@ -2350,6 +2842,13 @@
         $('tv-snow-banner').classList.toggle('hidden', !state.tvStaticMode);
         SoundFX.setHissLevel(state.currentTemp, state.tvStaticMode);
       });
+
+      $('btn-open-guide').addEventListener('click', () => {
+        SoundFX.playClick();
+        renderGuideModal();
+        $('modal-guide').classList.remove('hidden');
+      });
+      $('btn-close-guide').addEventListener('click', () => $('modal-guide').classList.add('hidden'));
 
       $('btn-open-archive').addEventListener('click', () => {
         SoundFX.playClick();
@@ -2416,11 +2915,50 @@
         updateHUD();
       });
 
-      $('act1-gain-slider').addEventListener('input', (e) => {
-        state.act1.gain = parseFloat(e.target.value);
-        $('act1-gain-val').textContent = `${state.act1.gain.toFixed(2)}x`;
-        state.currentTemp = (state.act1.switchPos === 'helium' ? 4.20 : 6.90) * state.act1.gain;
-        updateHUD();
+      function attemptStopGain() {
+        if (!state || !state.started || state.ended || state.act !== 1 || state.act1.gainLocked) return;
+        if (performance.now() < state.act1.timingPausedUntil) return;
+        if (state.act1.heliumLevel <= 0) {
+          showToast(T('🧊 液氦已挥发殆尽！', '🧊 Helium Boiled Dry!'), T('冷负载已升温失效，请先点击【补灌液氦】再锁相！', 'Cold load warmed up—click [Refill Helium] first!'));
+          return;
+        }
+        if (Math.abs(state.act1.gain - 1.0) <= 0.035) {
+          state.act1.gainLocked = true;
+          SoundFX.playChime();
+          flashEl($('act1-gain-card'), 'flash-success');
+          $('act1-timing-needle').className = 'absolute inset-y-0 w-1.5 -ml-[3px] rounded-sm bg-emerald-400 shadow-[0_0_10px_#34d399]';
+          $('act1-timing-feedback').textContent = T(`✅ 精准锁相在 ${state.act1.gain.toFixed(2)}x！点击右侧【完成定标 →】`, `✅ Locked at ${state.act1.gain.toFixed(2)}x! Click [Finish Cal →]`);
+          $('act1-timing-feedback').className = 'text-[11px] font-bold text-emerald-700 min-h-[16px]';
+          $('btn-act1-stop-gain').textContent = T('✅ 增益已锁相', '✅ Gain Locked');
+          $('btn-act1-stop-gain').disabled = true;
+          $('btn-act1-calibrate').disabled = false;
+          addLog(`🎯 行波脉泽增益精准锁相在 ${state.act1.gain.toFixed(2)}x！`, `🎯 Maser gain locked cleanly at ${state.act1.gain.toFixed(2)}x!`, 'success');
+          updateHUD();
+        } else {
+          SoundFX.playClick(190, 0.09);
+          flashEl($('act1-gain-card'), 'shake-error');
+          addStress(4);
+          if (state.act1.switchPos === 'helium') {
+            state.act1.heliumLevel = Math.max(0, state.act1.heliumLevel - 5);
+            $('act1-helium-bar').style.width = `${state.act1.heliumLevel}%`;
+            $('act1-helium-pct').textContent = `${Math.round(state.act1.heliumLevel)}%`;
+          }
+          state.act1.timingPausedUntil = performance.now() + 680;
+          $('act1-timing-feedback').textContent = T(`❌ 停在 ${state.act1.gain.toFixed(2)}x（偏离绿区），正在重新扫频…`, `❌ Stopped at ${state.act1.gain.toFixed(2)}x (outside green zone)—resuming...`);
+          $('act1-timing-feedback').className = 'text-[11px] font-bold text-rose-700 min-h-[16px]';
+        }
+      }
+
+      $('btn-act1-stop-gain').addEventListener('click', attemptStopGain);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && state && state.started && !state.ended && state.act === 1 && !state.act1.gainLocked) {
+          const modalOpen = !$('modal-dialog').classList.contains('hidden') || !$('modal-guide').classList.contains('hidden') || !$('modal-archive').classList.contains('hidden') || !$('modal-stamps').classList.contains('hidden');
+          if (!modalOpen) {
+            e.preventDefault();
+            attemptStopGain();
+          }
+        }
       });
 
       $('btn-act1-calibrate').addEventListener('click', () => {
@@ -2432,9 +2970,8 @@
           showToast(T('⚠️ 还没校准冷负载', '⚠️ Cold Load Not Checked'), T('请先点击【❄️ 液氦冷负载】完成绝对温度零点比对！', 'Click [❄️ Liquid Helium] first to calibrate the 4.2 K reference!'));
           return;
         }
-        if (Math.abs(state.act1.gain - 1.0) > 0.035) {
-          addStress(8);
-          showToast(T('⚠️ 增益温漂偏离', '⚠️ Gain Drifted Off Target'), T('行波脉泽增益偏离了！请快速微调至 1.00x (±0.03) 后立刻锁定！', 'Maser gain drifted—trim it to 1.00x (±0.03) and lock right away!'));
+        if (!state.act1.gainLocked) {
+          showToast(T('🎯 尚未锁相', '🎯 Gain Not Locked'), T('请先点击【🎯 停针锁定】或按空格键将增益锁在绿区内！', 'Click [🎯 Stop & Lock] or press Space inside the green zone first!'));
           return;
         }
         SoundFX.playChime();
@@ -2545,6 +3082,7 @@
 
         if (pts.some((p) => p.isOutlier) || slope > 3.1 || slope < 1.5) {
           addStress(10);
+          flashEl($('panel-act-2'), 'shake-error');
           showToast(T('❌ 拟合斜率严重失真！', '❌ Skewed Fit!'), T(`受水汽离群点污染，拟合出的大气斜率=${slope.toFixed(2)} K（偏离理论值 2.3±0.3 K）。请先剔除红点并补采晴天点！`, `Water-vapor outliers skewed the slope to ${slope.toFixed(2)} K (expected 2.3±0.3 K). Purge red dots and re-sample in clear skies!`));
           return;
         }
@@ -2598,7 +3136,7 @@
               ),
               [
                 {
-                  label: T('埋头死磕硬件，拒掉所有杂事交流（省时间，但人脉 0）', 'Decline & grind hardware (Saves time, Network 0)'),
+                  label: T('A. 婉拒会议邀请，留在霍姆德尔抓紧排查天线硬件', 'A. Decline the trip and stay at Holmdel to focus on the antenna'),
                   primary: false,
                   onClick: () => {
                     state.rejectedConference = true;
@@ -2606,7 +3144,7 @@
                   }
                 },
                 {
-                  label: T('抽空赴会交流（耗时，但点亮学术人脉 +1！）', 'Attend & network (Costs time, Network +1!)'),
+                  label: T('B. 抽空赴蒙特利尔参会，和射电天文同行聊聊近况', 'B. Travel to Montreal to catch up with fellow radio astronomers'),
                   primary: true,
                   onClick: () => {
                     state.networkScore += 1;
@@ -2790,7 +3328,8 @@
         state.act5.calledDicke = true;
         state.dateIndex = 7;
         state.budget.cmbConfirmed = true;
-        SoundFX.playPhoneRing();
+        SoundFX.playRotaryDial();
+        setTimeout(() => SoundFX.playPhoneRing(), 420);
         $('btn-act5-dicke').className = 'p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left';
         $('btn-act5-publish').disabled = false;
         unlockStamp('steady_state_shattered');
@@ -2818,7 +3357,7 @@
           ),
           [
             {
-              label: T('激进派：直接宣称“证实热大爆炸”！（高风险）', 'Bold: Claim "Hot Big Bang Proven!" (High Risk)'),
+              label: T('A. 标题直接宣布“4080 MHz 观测证实热大爆炸宇宙学”', 'A. Declare boldly: "4080 MHz Observation Proves the Hot Big Bang"'),
               primary: false,
               onClick: () => {
                 advancePrinceton(22);
@@ -2833,7 +3372,7 @@
               }
             },
             {
-              label: T('克制派（历史真实）：严谨报告 3.5 K 测量，宇宙学解释见迪克姊妹篇', 'Restrained (Historic): Report 3.5 K Excess, cite Dicke companion letter'),
+              label: T('B. 克制报告 4080 MHz 测到 3.5 K 多余温度，注明宇宙学解释见迪克姊妹篇', 'B. Report the 3.5 K excess temperature conservatively and cite Dicke\'s companion letter'),
               primary: true,
               onClick: () => triggerEnding('nobel')
             }
@@ -2854,6 +3393,42 @@
       });
 
       $('btn-act5-solo-submit').addEventListener('click', () => triggerEnding('rejected_solo'));
+
+      $('btn-copy-cert').addEventListener('click', () => {
+        const stampsList = Array.from(state.stamps).map((id) => {
+          const st = STAMPS.find((x) => x.id === id);
+          return st ? st.label[lang] : id;
+        }).join(' · ') || T('无', 'None');
+        const certText = T(
+          `🏆 《重生之我在贝尔实验室拿诺奖》成绩单\n结局：${$('ending-title').textContent}\n科研评级：${state.lastRank || 'A'} | 普林斯顿进度：${state.princetonProgress}%\n印章 (${state.stamps.size}/${STAMPS.length})：${stampsList}\n4080 MHz 实测：6.7 K - 2.3 K(大气) - 0.9 K(硬件) = 3.5 K 宇宙微波背景！`,
+          `🏆 Reborn at Bell Labs: Road to the Nobel — Certificate\nEnding: ${$('ending-title').textContent}\nRank: ${state.lastRank || 'A'} | Princeton Progress: ${state.princetonProgress}%\nStamps (${state.stamps.size}/${STAMPS.length}): ${stampsList}\n4080 MHz Result: 6.7 K - 2.3 K (Atm) - 0.9 K (Hardware) = 3.5 K CMB!`
+        );
+        const doneCopy = () => {
+          SoundFX.playChime();
+          const btn = $('btn-copy-cert');
+          btn.textContent = T('✅ 成绩单已复制！', '✅ Certificate Copied!');
+          setTimeout(() => { btn.textContent = T('📋 复制诺奖成绩单', '📋 Copy Certificate'); }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(certText).then(doneCopy).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = certText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            doneCopy();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = certText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          doneCopy();
+        }
+      });
 
       $('btn-replay').addEventListener('click', () => {
         $('modal-ending').classList.add('hidden');
@@ -2884,8 +3459,12 @@
       $('act1-helium-pct').textContent = '100%';
       $('btn-sw-antenna').className = 'btn-tactile py-2.5 px-2 rounded-lg text-xs font-bold border-2 cursor-pointer bg-emerald-50 border-emerald-600 text-emerald-900';
       $('btn-sw-helium').className = 'btn-tactile py-2.5 px-2 rounded-lg text-xs font-bold border-2 cursor-pointer bg-white border-stone-300 text-stone-700';
-      $('act1-gain-slider').value = '0.84';
+      $('act1-timing-needle').style.left = '10%';
+      $('act1-timing-needle').className = 'absolute inset-y-0 w-1.5 -ml-[3px] rounded-sm bg-amber-300 shadow-[0_0_8px_#fbbf24]';
       $('act1-gain-val').textContent = '0.84x';
+      $('act1-timing-feedback').textContent = '';
+      $('btn-act1-stop-gain').disabled = false;
+      $('btn-act1-calibrate').disabled = true;
 
       $('act2-el-slider').value = '90';
       $('act2-el-readout').textContent = '90° (csc θ = 1.00)';
