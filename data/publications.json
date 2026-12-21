@@ -1,10 +1,10 @@
 {
   "source": "ads",
   "library": "HtElQUxPQDWHA8aZ5Pl3xg",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "publications": [
     {
-      "bibcode": "2026arXiv261211253L",
+      "bibcode": "2026MNRAS.tmp.2162L",
       "title": "Cosmological Constraints from Two-Point Clustering Statistics with Multiple Radial Binning Windows",
       "year": "2026",
       "authors": [
@@ -18,8 +18,8 @@
         "Zhao Chen",
         "Yu Yu"
       ],
-      "venue": "arXiv e-prints",
-      "doi": ""
+      "venue": "Monthly Notices of the Royal Astronomical Society",
+      "doi": "10.1093/mnras/stag2353"
     },
     {
       "bibcode": "2026MNRAS.550g1211H",
@@ -115,17 +115,6 @@
       "doi": "10.1007/s11433-025-2755-x"
     },
     {
-      "bibcode": "2025SCPMA..6809513C",
-      "title": "CSST cosmological emulator II: Generalized accurate halo mass function emulation",
-      "year": "2025",
-      "authors": [
-        "Zhao Chen",
-        "Yu Yu"
-      ],
-      "venue": "Science China Physics, Mechanics, and Astronomy",
-      "doi": "10.1007/s11433-025-2764-x"
-    },
-    {
       "bibcode": "2025SCPMA..6809511H",
       "title": "The Jiutian simulations for the CSST extra-galactic surveys",
       "year": "2025",
@@ -159,6 +148,17 @@
       ],
       "venue": "Science China Physics, Mechanics, and Astronomy",
       "doi": "10.1007/s11433-025-2712-1"
+    },
+    {
+      "bibcode": "2025SCPMA..6809513C",
+      "title": "CSST cosmological emulator II: Generalized accurate halo mass function emulation",
+      "year": "2025",
+      "authors": [
+        "Zhao Chen",
+        "Yu Yu"
+      ],
+      "venue": "Science China Physics, Mechanics, and Astronomy",
+      "doi": "10.1007/s11433-025-2764-x"
     },
     {
       "bibcode": "2025SCPMA..6889512C",
